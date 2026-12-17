@@ -55,4 +55,4 @@ if ($testExit -ne 0) {
     Write-Host "dotnet test failed (exit $testExit)" -ForegroundColor Red
     exit $testExit
 }
-Write-Host "Done. Optional screenshot: docs/verification/screenshots/MT-FINAL-dotnet-test.png" -ForegroundColor Green
+Write-Host "Done. Optional screenshot: docs/verification/logs/dotnet-test-terminal.png" -ForegroundColor Green

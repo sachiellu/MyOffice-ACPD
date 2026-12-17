@@ -1,5 +1,20 @@
 # 測試、驗證與部署
 
+## Current Status & Verification Notes
+
+- **目前狀態**：5 支核心 API 端點、`sql/init.sql`／`sql/reset-test-data.sql` 與 **11 項** SQL Server 整合測試（`AccountApiTests`）已完成；自動化涵蓋冪等重送、409、Audit、清單篩選、邏輯刪除與 **Rollback**（`CK_Test_BlockAudit`）。
+- **需人工補證者**：
+  - **服務進程重啟**後同 `Idempotency-Key` 再 POST（自動化僅 `IdempotencyKey_PersistedAcrossNewClient` 新 `HttpClient`）→ [02-idempotency/testing-plan.md](verification/02-idempotency/testing-plan.md)
+  - **500 + Rollback** 與 SSMS 對帳 → [03-transaction/testing-plan.md](verification/03-transaction/testing-plan.md)
+  - CRUD、錯誤 JSON 格式 → [01-account-crud/](verification/01-account-crud/)、[04-api-error-handling/](verification/04-api-error-handling/)
+- **總索引**：[verification/manual-test-plan.md](verification/manual-test-plan.md)；測試 log：[verification/logs/](verification/logs/)
+
+## Idempotency Design Summary
+
+- **保存方式**：`dbo.IdempotencyRecords`，`RequestKey` 使用 **`Latin1_General_100_BIN2`**；首次成功 POST 寫入 `RequestName`、`RequestEmail` 快照與 `AccountId`。
+- **選擇理由**：重啟後仍可依資料庫紀錄辨識；與主檔共用 SQL Server 備份與交易邊界。
+- **已知限制**：無 TTL／背景清理；測試環境以 `reset-test-data.sql` 清空；**未**實作同 Key 高併發分散式鎖（唯一索引可避免重複列，極端併發仍依資料庫約束與應用程式行為）。
+
 ## 環境需求
 
 | 項目 | 版本 / 說明 |
@@ -123,7 +138,7 @@ dotnet test MyOfficeAcpd.Tests/MyOfficeAcpd.Tests.csproj
 4. 相同 Key、與**首次成功快照等價**的 Body 再 POST
 5. 預期 **200**、同一 `id`；若曾 PUT，Body 應反映**目前**主檔欄位
 
-詳細步驟與截圖存放：`docs/verification/README.md`。
+詳細步驟與截圖：`docs/verification/02-idempotency/testing-plan.md`（同資料夾 `screenshots/`）。
 
 ## 部署說明
 

@@ -1,6 +1,7 @@
 /*
-  SSMS 輔助查詢（細部步驟與欄位說明見 docs/verification/manual-test-plan.md）
-  建議截圖檔名：MT-01-database-check.png、MT-03-audit-log.png 等（見 README）
+  SSMS 輔助查詢
+  索引： docs/verification/manual-test-plan.md
+  細部步驟： 01-account-crud/ … 04-api-error-handling/ 各 testing-plan.md
   資料庫: Myoffice_ACPD
 */
 USE Myoffice_ACPD;

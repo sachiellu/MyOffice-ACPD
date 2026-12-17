@@ -119,7 +119,7 @@ flowchart TD
 |------|------|
 | **保存方式** | 表 `IdempotencyRecords`：`RequestKey`、`RequestName`、`RequestEmail`（首次成功時正規化後的快照）、`AccountId` |
 | **選擇理由** | 程序重啟後仍可辨識；唯一索引避免併發雙寫；快照用於與重送內容比對（**區分大小寫**），回傳資料則讀取**目前**主檔 |
-| **已知限制** | 未實作 Key TTL，紀錄會累積；執行 `reset-test-data.sql` 會清除測試資料；帳號邏輯刪除後同 Key 重送為 **409**，不會再建立帳號 |
+| **已知限制** | 未實作 Key TTL 與背景清理，紀錄會累積至手動 `reset-test-data.sql`；帳號邏輯刪除後同 Key 重送為 **409**；未額外實作分散式鎖處理同 Key 高併發搶佔 |
 
 Key 規則：`AccountInputValidator.TryValidateIdempotencyKey` — 長度 1–64，字元集 `[A-Za-z0-9_-]`。
 

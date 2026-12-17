@@ -71,6 +71,17 @@ dotnet test MyOfficeAcpd.Tests/MyOfficeAcpd.Tests.csproj
 
 可選一鍵測試 log：`.\scripts\save-test-evidence.ps1`
 
+## Idempotency Design Summary
+
+- **保存方式**：於 SQL Server 建立獨立資料表 `dbo.IdempotencyRecords`，以區分大小寫定序（`BIN2`）保存 `RequestKey`，並記錄首次成功新增時的 `RequestName`、`RequestEmail` 快照與對應 `AccountId`。
+- **選擇理由**：相較於記憶體快取，寫入 SQL Server 可在服務進程重啟後仍維持冪等辨識，且能與帳號資料共用資料庫交易管理與一致性備份。
+- **已知限制**：目前未實作鍵值自動過期（TTL）與背景清理排程，請求識別碼紀錄會持續累積至手動重置測試資料為止；此外，未額外實作分散式鎖處理同 Key 高併發搶佔情境。
+
+## Current Status & Verification Notes
+
+- **目前狀態**：5 支核心 API 端點、SQL 初始化／重置腳本與 11 項 SQL Server 整合測試皆已完成並通過；服務重啟冪等性與 SSMS 資料對帳透過人工驗證計畫執行並留存紀錄。
+- **人工驗證補充**：交易故障情境下的 500 回應與資料回滾，以及服務重啟後的冪等持久化驗證步驟及預期結果，詳見 [docs/testing-and-deployment.md](docs/testing-and-deployment.md) 與 [docs/verification/manual-test-plan.md](docs/verification/manual-test-plan.md)。
+
 ## API 文件
 
 - [docs/api-reference.md](docs/api-reference.md) — 五個端點、狀態碼、範例 JSON
@@ -88,7 +99,7 @@ dotnet test MyOfficeAcpd.Tests/MyOfficeAcpd.Tests.csproj
 │   ├── architecture.md
 │   ├── api-reference.md
 │   ├── testing-and-deployment.md
-│   └── verification/          證據截圖、log、manual-test-plan.md
+│   └── verification/          manual-test-plan.md + 01～04 測試案例資料夾
 ├── setup-local.ps1
 └── README.md
 ```
