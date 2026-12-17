@@ -1,0 +1,20 @@
+﻿Database evidence snapshot
+Generated: 2026-12-17T14:48:08.2440598+08:00
+Connection: Server=localhost;Database=Myoffice_ACPD; (credentials omitted)
+
+已將資料庫內容變更為 'Myoffice_ACPD'。
+Table         Cnt        
+------------- -----------
+MyOffice_ACPD           1
+Table            Cnt        
+---------------- -----------
+AccountAuditLogs           0
+Table              Cnt        
+------------------ -----------
+IdempotencyRecords           1
+ACPD_SID             ACPD_Cname                                                   ACPD_Email                                                   IsDeleted
+-------------------- ------------------------------------------------------------ ------------------------------------------------------------ ---------
+QXEHFNY62LKM5KY4DAIB 測試使用者                                                        demo@example.com                                                     0
+RequestKey                                                       AccountId           
+---------------------------------------------------------------- --------------------
+create-02                                                        QXEHFNY62LKM5KY4DAIB

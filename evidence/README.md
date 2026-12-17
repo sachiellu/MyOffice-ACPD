@@ -1,0 +1,1 @@
+本目錄已棄用。請使用 **`docs/verification/`** 與 **`scripts/save-test-evidence.ps1`**。

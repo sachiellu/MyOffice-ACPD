@@ -1,0 +1,6 @@
+@MyOfficeAcpd_HostAddress = http://localhost:5120
+
+GET {{MyOfficeAcpd_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

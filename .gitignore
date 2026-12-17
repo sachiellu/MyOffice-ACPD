@@ -1,0 +1,19 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.db
+secrets.json
+TestResults/
+
+# Environment variables
+.env
+.env.*
+
+# 本機開發設定（含連線時請勿提交含密碼的檔案）
+**/appsettings.*.local.json
+
+# 以下確保 docs/verification/ 內的截圖與 log 可納入版本庫／壓縮繳交
+!docs/verification/
+!docs/verification/**
