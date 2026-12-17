@@ -1,6 +1,32 @@
-@MyOfficeAcpd_HostAddress = http://localhost:5120
+@host = http://localhost:5120
 
-GET {{MyOfficeAcpd_HostAddress}}/weatherforecast/
-Accept: application/json
+### 01-account-crud — POST 建立（201）
+POST {{host}}/api/myofficeacpd
+Content-Type: application/json
+Idempotency-Key: crud-01-key
 
-###
+{
+  "name": "CRUD測試",
+  "email": "crud@example.com"
+}
+
+### 01 — GET 單筆（把 id 換成 POST 回傳的 20 碼）
+GET {{host}}/api/myofficeacpd/REPLACE_WITH_ACCOUNT_ID
+
+### 01 — GET 清單
+GET {{host}}/api/myofficeacpd?name=CRUD
+
+### 01 — PUT 更新
+PUT {{host}}/api/myofficeacpd/REPLACE_WITH_ACCOUNT_ID
+Content-Type: application/json
+
+{
+  "name": "CRUD已更新",
+  "email": "crud-updated@example.com"
+}
+
+### 01 — DELETE
+DELETE {{host}}/api/myofficeacpd/REPLACE_WITH_ACCOUNT_ID
+
+### 01 — GET 刪除後（應 404）
+GET {{host}}/api/myofficeacpd/REPLACE_WITH_ACCOUNT_ID
